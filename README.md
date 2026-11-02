@@ -75,7 +75,7 @@ Unix 时间戳（秒/毫秒）与日期互转：展示当前时间戳，支持�
 | 文本 | 正则测试、文本 Diff、文本统计、命名转换、Markdown 预览 |
 | 生成/哈希 | 哈希计算、UUID、密码生成、二维码生成、随机决策、颜色工具 |
 
-其他：全局搜索（Ctrl+K）、分类胶囊筛选、主题三态（跟随系统/浅色/深色）、设置页、外链用系统默认浏览器打开、剪贴板/文件打开保存（桌面端原生对话框）。界面文案以中文为主，专有名词均附中文解释。
+其他：全局搜索（Ctrl+K）、分类胶囊筛选、主题三态（跟随系统/浅色/深色）、设置页、外链用系统默认浏览器打开、剪贴板/文件打开保存（桌面端原生对话框）、颜色工具支持「屏幕取色」（桌面版会隐藏主窗口并弹出取色浮窗，鼠标可在任意软件上自由移动和点击，浮窗实时显示光标下的颜色，按 Ctrl+Alt+O 取色、Esc 取消）。界面文案以中文为主，专有名词均附中文解释。
 
 ## 环境要求（开发）
 
@@ -158,8 +158,8 @@ neu build --embed-resources --release
 **网页（推荐首次）：**
 
 1. 打开仓库 → **Releases** → **Create a new release**
-2. **Tag**：`v1.2.0`（与 `package.json` / config 的 `version` 一致；Target 选 `main`）
-3. **Release title**：如 `v1.2.0`
+2. **Tag**：`v1.3.0`（与 `package.json` / config 的 `version` 一致；Target 选 `main`）
+3. **Release title**：如 `v1.3.0`
 4. **Release notes**：写清改动；可点 Generate release notes
 5. 把 `dist/DevBox/DevBox-win_x64.exe` 拖到附件区
 6. Publish release
@@ -167,11 +167,11 @@ neu build --embed-resources --release
 **命令行（可选）：**
 
 ```bash
-git tag v1.2.0
-git push origin v1.2.0
-gh release create v1.2.0 dist/DevBox/DevBox-win_x64.exe \
-  --title "v1.2.0" \
-  --notes "全新糖果风界面：顶部大搜索 + 分类胶囊 + 分组卡片；深浅色主题重做；24 个工具全部适配"
+git tag v1.3.0
+git push origin v1.3.0
+gh release create v1.3.0 dist/DevBox/DevBox-win_x64.exe \
+  --title "v1.3.0" \
+  --notes "屏幕取色改为真·全局浮窗取色：隐藏 DevBox 后可在任意软件上取色，Ctrl+Alt+O 确认，Esc 取消"
 ```
 
 每次发新版本：改 `version` → 打包 → 新 tag → 新 Release 上传 exe。

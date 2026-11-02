@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { CopyButton, ErrorBanner, ToolPage, btn } from '../../components/ui';
+import { pickGlobalColor } from '../../lib/screen-color';
 import {
   contrastRatio,
   formatHsl,
@@ -40,6 +41,8 @@ export default function ColorTool() {
   const [input, setInput] = useState('#6366f1');
   const [colorA, setColorA] = useState('#ffffff');
   const [colorB, setColorB] = useState('#1f2937');
+  const [picking, setPicking] = useState(false);
+  const [pickError, setPickError] = useState('');
 
   const parsed = useMemo(() => parseColor(input), [input]);
   const hex = parsed.ok ? rgbToHex(parsed.value) : '';
@@ -52,12 +55,50 @@ export default function ColorTool() {
 
   const displayRgb = (rgb: Rgb): string => rgbToHex(rgb);
 
+  const handlePick = async () => {
+    if (picking) return;
+    setPickError('');
+    setPicking(true);
+    try {
+      const value = await pickGlobalColor();
+      if (value) setInput(value);
+    } catch (err) {
+      setPickError(err instanceof Error ? err.message : '取色失败，请重试');
+    } finally {
+      setPicking(false);
+    }
+  };
+
   return (
     <ToolPage
       title="颜色工具"
-      desc="颜色格式互转与对比度检查：HEX（十六进制如 #6366f1）、RGB（红绿蓝三原色数值）、HSL（色相/饱和度/亮度）互转；对比度用 WCAG（网页内容无障碍指南）标准，≥4.5:1 适合正文、≥3:1 适合大字或图形"
+      desc="颜色格式互转与对比度检查：HEX（十六进制如 #6366f1）、RGB（红绿蓝三原色数值）、HSL（色相/饱和度/亮度）互转；对比度用 WCAG（网页内容无障碍指南）标准，≥4.5:1 适合正文、≥3:1 适合大字或图形。桌面版可点「屏幕取色」：鼠标可在任意软件上自由移动和点击，浮窗实时显示光标下的颜色，按 Ctrl+Alt+O 取色"
       actions={
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            className={btn()}
+            onClick={handlePick}
+            disabled={picking}
+            title="隐藏本窗口，在屏幕任意位置移动鼠标取色（Ctrl+Alt+O 确认）"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m2 22 1-1h3l9-9" />
+              <path d="M3 21v-3l9-9" />
+              <path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />
+            </svg>
+            {picking ? '取色中…' : '屏幕取色'}
+          </button>
           <input
             type="color"
             value={parsed.ok && /^#[0-9a-f]{6}$/.test(hex) ? hex : '#6366f1'}
@@ -87,6 +128,7 @@ export default function ColorTool() {
               />
             </div>
             <ErrorBanner message={parsed.ok ? '' : parsed.error} />
+            <ErrorBanner message={pickError} />
             {parsed.ok ? (
               <div className="flex flex-col gap-2">
                 <SwatchRow label="十六进制 HEX" value={hex} />
