@@ -240,7 +240,7 @@ export default function ExchangeTool() {
           <a href="https://www.exchangerate-api.com" className="link">
             ExchangeRate-API
           </a>
-          （免费开放接口，无需 API Key），仅在刷新时联网；换算计算全部在本地完成。
+          （免费开放接口，无需 API Key）。
         </p>
       </div>
     </ToolPage>
