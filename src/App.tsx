@@ -80,7 +80,7 @@ function Home({
   return (
     <div className="home-scroll">
       <div className="home-inner">
-        <h1 className="home-title">今天想动哪个工具？</h1>
+        <h1 className="home-title">今天想使用哪个工具？</h1>
         <p className="home-sub">
           全部在本机运行，不上传、不联网（汇率刷新除外）。
         </p>

@@ -1,20 +1,27 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ErrorBanner, ToolPage, btn } from '../../components/ui';
+import Select from '../../components/Select';
 import {
   CURRENCIES,
-  FX_API_BASE,
+  FX_BASE,
   FX_CACHE_KEY,
   convert,
   findCurrency,
   formatMoney,
   formatRate,
+  fxLatestUrl,
   isCacheStale,
-  normalizeRates,
   parseAmount,
+  parseFxApiResponse,
   parseSnapshot,
   unitRate,
   type FxSnapshot,
 } from './core';
+
+const CURRENCY_OPTIONS = CURRENCIES.map((cur) => ({
+  value: cur.code,
+  label: `${cur.code} · ${cur.name}`,
+}));
 
 interface SelectProps {
   value: string;
@@ -24,18 +31,13 @@ interface SelectProps {
 
 function CurrencySelect({ value, onChange, id }: SelectProps) {
   return (
-    <select
+    <Select
       id={id}
       value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className="input"
-    >
-      {CURRENCIES.map((cur) => (
-        <option key={cur.code} value={cur.code}>
-          {cur.code} · {cur.name}
-        </option>
-      ))}
-    </select>
+      options={CURRENCY_OPTIONS}
+      onChange={onChange}
+      ariaLabel="选择币种"
+    />
   );
 }
 
@@ -68,25 +70,14 @@ export default function ExchangeTool() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch(`${FX_API_BASE}/latest?base=USD`);
+      const res = await fetch(fxLatestUrl(FX_BASE));
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = (await res.json()) as {
-        base?: unknown;
-        date?: unknown;
-        rates?: unknown;
-      };
-      if (
-        typeof data.base !== 'string' ||
-        typeof data.date !== 'string' ||
-        typeof data.rates !== 'object' ||
-        data.rates === null
-      ) {
-        throw new Error('接口返回格式异常');
-      }
+      const parsed = parseFxApiResponse(await res.json());
+      if (!parsed.ok) throw new Error(parsed.error);
       const next: FxSnapshot = {
-        base: data.base,
-        date: data.date,
-        rates: normalizeRates(data.base, data.rates as Record<string, number>),
+        base: parsed.value.base,
+        date: parsed.value.date,
+        rates: parsed.value.rates,
         fetchedAt: Date.now(),
       };
       setSnapshot(next);
@@ -134,7 +125,7 @@ export default function ExchangeTool() {
   return (
     <ToolPage
       title="汇率换算"
-      desc="实时汇率换算（欧洲央行参考汇率，每工作日更新）；缓存后离线可用"
+      desc="实时汇率换算（含新台币等常用币种，每日更新）；缓存后离线可用"
       actions={
         <button type="button" className={btn()} onClick={() => void refresh()} disabled={loading}>
           {loading ? '刷新中…' : '刷新汇率'}
@@ -234,7 +225,7 @@ export default function ExchangeTool() {
               )}
               {snapshot ? (
                 <div>
-                  数据日期：{snapshot.date}（欧洲央行参考汇率）
+                  数据日期：{snapshot.date}（每日更新）
                   {stale ? ' · 已过期' : ''}
                 </div>
               ) : (
@@ -246,10 +237,10 @@ export default function ExchangeTool() {
 
         <p className="mt-3 text-center text-xs" style={{ color: 'var(--muted)' }}>
           汇率来源于{' '}
-          <a href="https://frankfurter.dev" className="link">
-            frankfurter.dev
+          <a href="https://www.exchangerate-api.com" className="link">
+            ExchangeRate-API
           </a>
-          （免费、无需 API Key），仅在刷新时联网；换算计算全部在本地完成。
+          （免费开放接口，无需 API Key），仅在刷新时联网；换算计算全部在本地完成。
         </p>
       </div>
     </ToolPage>

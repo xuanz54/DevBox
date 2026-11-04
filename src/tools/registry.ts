@@ -149,9 +149,9 @@ export const tools: ToolDef[] = [
     id: 'exchange',
     path: '/exchange',
     name: '汇率换算',
-    desc: '实时汇率换算，联网刷新，缓存后离线可用',
+    desc: '实时汇率换算，含新台币等常用币种，缓存后离线可用',
     category: 'encode',
-    keywords: ['exchange', 'fx', 'currency', '汇率', '换算', '货币', '人民币', '美元'],
+    keywords: ['exchange', 'fx', 'currency', '汇率', '换算', '货币', '人民币', '美元', '新台币', '台币', 'TWD'],
   },
   {
     id: 'yaml',

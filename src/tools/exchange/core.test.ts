@@ -6,9 +6,11 @@ import {
   findCurrency,
   formatMoney,
   formatRate,
+  fxLatestUrl,
   isCacheStale,
   normalizeRates,
   parseAmount,
+  parseFxApiResponse,
   parseSnapshot,
   unitRate,
 } from './core';
@@ -27,7 +29,19 @@ describe('exchange core', () => {
 
   it('findCurrency resolves known codes', () => {
     expect(findCurrency('CNY')?.name).toBe('人民币');
+    expect(findCurrency('TWD')?.name).toBe('新台币');
     expect(findCurrency('XXX')).toBeUndefined();
+  });
+
+  it('keeps the currency list short and focused', () => {
+    const codes = CURRENCIES.map((cur) => cur.code);
+    expect(codes).toContain('TWD');
+    expect(codes).toContain('VND');
+    expect(codes).toContain('AED');
+    expect(codes.length).toBeLessThanOrEqual(20);
+    for (const dropped of ['ZAR', 'MXN', 'PLN', 'SEK', 'NOK', 'DKK']) {
+      expect(codes).not.toContain(dropped);
+    }
   });
 
   it('normalizeRates injects base = 1', () => {
@@ -96,6 +110,39 @@ describe('exchange core', () => {
     expect(isCacheStale(t0, t0 + 1000)).toBe(false);
     expect(isCacheStale(t0, t0 + FX_STALE_HOURS * 3600_000 + 1)).toBe(true);
     expect(isCacheStale(0, t0)).toBe(true);
+  });
+
+  it('parseFxApiResponse accepts a successful payload', () => {
+    const r = parseFxApiResponse({
+      result: 'success',
+      base_code: 'USD',
+      time_last_update_unix: 1793750400,
+      rates: { USD: 1, CNY: 7.1, TWD: 32.7, BAD: 'x' },
+    });
+    if (!r.ok) throw new Error(r.error);
+    expect(r.value.base).toBe('USD');
+    expect(r.value.date).toBe('2026-11-04');
+    expect(r.value.rates.USD).toBe(1);
+    expect(r.value.rates.TWD).toBe(32.7);
+    expect(r.value.rates.BAD).toBeUndefined();
+  });
+
+  it('parseFxApiResponse rejects errors and malformed payloads', () => {
+    expect(parseFxApiResponse(null).ok).toBe(false);
+    expect(parseFxApiResponse({ result: 'error', 'error-type': 'unknown-code' }).ok).toBe(false);
+    expect(parseFxApiResponse({ result: 'success', base_code: 'USD' }).ok).toBe(false);
+    expect(
+      parseFxApiResponse({
+        result: 'success',
+        base_code: 'USD',
+        time_last_update_unix: 1,
+        rates: { BAD: 'x' },
+      }).ok,
+    ).toBe(false);
+  });
+
+  it('fxLatestUrl builds the USD endpoint', () => {
+    expect(fxLatestUrl()).toBe('https://open.er-api.com/v6/latest/USD');
   });
 
   it('parseSnapshot validates cached JSON', () => {

@@ -19,6 +19,7 @@ export const CURRENCIES: CurrencyDef[] = [
   c('JPY', '日元', 0),
   c('GBP', '英镑'),
   c('HKD', '港元'),
+  c('TWD', '新台币'),
   c('KRW', '韩元', 0),
   c('SGD', '新加坡元'),
   c('AUD', '澳元'),
@@ -27,17 +28,8 @@ export const CURRENCIES: CurrencyDef[] = [
   c('NZD', '新西兰元'),
   c('THB', '泰铢'),
   c('MYR', '马来西亚林吉特'),
-  c('IDR', '印尼卢比', 0),
-  c('INR', '印度卢比'),
-  c('PHP', '菲律宾比索'),
-  c('TRY', '土耳其里拉'),
-  c('BRL', '巴西雷亚尔'),
-  c('ZAR', '南非兰特'),
-  c('MXN', '墨西哥比索'),
-  c('PLN', '波兰兹罗提'),
-  c('SEK', '瑞典克朗'),
-  c('NOK', '挪威克朗'),
-  c('DKK', '丹麦克朗'),
+  c('VND', '越南盾', 0),
+  c('AED', '阿联酋迪拉姆'),
 ];
 
 export function findCurrency(code: string): CurrencyDef | undefined {
@@ -51,9 +43,50 @@ export interface FxSnapshot {
   fetchedAt: number;
 }
 
-export const FX_CACHE_KEY = 'devbox.fx.v1';
+export const FX_CACHE_KEY = 'devbox.fx.v2';
 export const FX_STALE_HOURS = 24;
-export const FX_API_BASE = 'https://api.frankfurter.dev/v1';
+export const FX_API_BASE = 'https://open.er-api.com/v6/latest';
+export const FX_BASE = 'USD';
+
+export function fxLatestUrl(base: string = FX_BASE): string {
+  return `${FX_API_BASE}/${encodeURIComponent(base)}`;
+}
+
+export interface FxApiPayload {
+  base: string;
+  date: string;
+  rates: Record<string, number>;
+}
+
+/** 解析 open.er-api.com 的 /v6/latest/{base} 响应。 */
+export function parseFxApiResponse(data: unknown): Result<FxApiPayload> {
+  if (typeof data !== 'object' || data === null) return err('接口返回格式异常');
+  const obj = data as Record<string, unknown>;
+  if (obj.result !== 'success') {
+    const type = typeof obj['error-type'] === 'string' ? obj['error-type'] : 'unknown';
+    return err(`接口返回错误：${type}`);
+  }
+  const base = typeof obj.base_code === 'string' ? obj.base_code : '';
+  if (base === '') return err('接口返回格式异常');
+
+  const unix = obj.time_last_update_unix;
+  if (typeof unix !== 'number' || !Number.isFinite(unix) || unix <= 0) {
+    return err('接口返回格式异常');
+  }
+  const date = new Date(unix * 1000).toISOString().slice(0, 10);
+
+  const ratesRaw = obj.rates;
+  if (typeof ratesRaw !== 'object' || ratesRaw === null) return err('接口返回格式异常');
+  const rates: Record<string, number> = {};
+  for (const [code, value] of Object.entries(ratesRaw as Record<string, unknown>)) {
+    if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
+      rates[code] = value;
+    }
+  }
+  if (Object.keys(rates).length === 0) return err('接口未返回汇率数据');
+
+  return ok({ base, date, rates: normalizeRates(base, rates) });
+}
 
 export function normalizeRates(
   base: string,
