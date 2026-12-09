@@ -37,7 +37,7 @@ function findAll(re: RegExp, text: string): { spans: MatchSpan[]; groups: string
 export default function RegexTool() {
   const [pattern, setPattern] = useState('\\b\\w+@\\w+\\.\\w+\\b');
   const [flags, setFlags] = useState('g');
-  const [text, setText] = useState('contact alice@example.com or bob@test.org');
+  const [text, setText] = useState('contact xuanz54@qq.com or 2649725534dxz@gmail.com');
   const [replacement, setReplacement] = useState('[$&]');
 
   const compiled = useMemo(() => safeRegExp(pattern, flags), [pattern, flags]);

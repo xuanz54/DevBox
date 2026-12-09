@@ -62,7 +62,7 @@ export function parseUrlParts(input: string): Result<UrlParts, string> {
   const raw = input.trim();
   if (!raw) return err('输入为空');
 
-  // 没写协议时按 https 处理，方便直接粘贴 example.com/a?b=1
+  // 没写协议时按 https 处理，方便直接粘贴 github.com/xuanz54/DevBox?a=1
   const candidate = SCHEME_RE.test(raw) ? raw : `https://${raw}`;
   let url: URL;
   try {

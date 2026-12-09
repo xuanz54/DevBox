@@ -93,7 +93,7 @@ export default function UrlPartsPanel({
               onKeyDown={(e) => {
                 if (e.key === 'Enter') parse(raw);
               }}
-              placeholder="https://example.com/path?a=1#top"
+              placeholder="https://github.com/xuanz54/DevBox?tab=readme-ov-file#readme"
               spellCheck={false}
               className="input min-w-0 flex-1"
             />
@@ -168,13 +168,13 @@ export default function UrlPartsPanel({
                   label="路径"
                   value={parts.pathname}
                   onChange={(v) => patch({ pathname: v })}
-                  placeholder="/path"
+                  placeholder="/xuanz54/DevBox"
                 />
                 <Field
                   label="锚点（# 后面）"
                   value={parts.hash}
                   onChange={(v) => patch({ hash: v })}
-                  placeholder="section"
+                  placeholder="readme"
                 />
               </div>
             </section>

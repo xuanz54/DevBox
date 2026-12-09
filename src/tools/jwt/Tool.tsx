@@ -6,8 +6,9 @@ function b64urlDemo(): string {
   const enc = (o: unknown) =>
     btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   return `${enc({ alg: 'HS256', typ: 'JWT' })}.${enc({
-    sub: '10086',
-    name: 'DevBox',
+    sub: 'xuanz54',
+    name: 'xuanz54',
+    email: 'xuanz54@qq.com',
     iat: Math.floor(Date.now() / 1000),
     exp: Math.floor(Date.now() / 1000) + 3600,
   })}.demo-signature`;

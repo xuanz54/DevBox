@@ -7,7 +7,7 @@ type Mode = 'encode' | 'decode' | 'query' | 'parts';
 
 export default function UrlTool() {
   const [mode, setMode] = useState<Mode>('encode');
-  const [input, setInput] = useState('https://example.com/s?q=中文 key&lang=zh-CN');
+  const [input, setInput] = useState('https://github.com/xuanz54/DevBox?q=中文 key&lang=zh-CN');
 
   const result = useMemo<{ ok: boolean; value?: string; error?: string }>(() => {
     if (mode === 'encode') return { ok: true, value: encodeUrl(input) };
