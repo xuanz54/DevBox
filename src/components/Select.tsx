@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { uiScale } from '../stores/ui';
 
 export interface SelectOption {
   value: string;
@@ -58,23 +59,30 @@ export default function Select({
   const place = useCallback(() => {
     const trigger = triggerRef.current;
     if (!trigger) return;
+    const scale = uiScale();
     const rect = trigger.getBoundingClientRect();
-    const viewportH = window.innerHeight;
-    const viewportW = window.innerWidth;
-    const roomBelow = viewportH - rect.bottom - GAP - EDGE;
-    const roomAbove = rect.top - GAP - EDGE;
+    const top = rect.top / scale;
+    const bottom = rect.bottom / scale;
+    const left = rect.left / scale;
+    const width = rect.width / scale;
+    const viewportH = window.innerHeight / scale;
+    const viewportW = window.innerWidth / scale;
+    const roomBelow = viewportH - bottom - GAP - EDGE;
+    const roomAbove = top - GAP - EDGE;
     const wanted = Math.min(MAX_HEIGHT, options.length * OPTION_HEIGHT + 12);
     const up = roomBelow < wanted && roomAbove > roomBelow;
-    const width = rect.width;
-    const left = Math.min(Math.max(EDGE, rect.left), Math.max(EDGE, viewportW - width - EDGE));
+    const clampedLeft = Math.min(
+      Math.max(EDGE, left),
+      Math.max(EDGE, viewportW - width - EDGE),
+    );
     setPos({
-      left,
+      left: clampedLeft,
       width,
       up,
       maxHeight: Math.max(120, Math.min(wanted, up ? roomAbove : roomBelow)),
       viewportH,
-      anchorTop: rect.top,
-      anchorBottom: rect.bottom,
+      anchorTop: top,
+      anchorBottom: bottom,
     });
   }, [options.length]);
 

@@ -188,10 +188,10 @@ export const tools: ToolDef[] = [
   {
     id: 'qr',
     path: '/qr',
-    name: '二维码生成',
-    desc: '文本 / 链接生成二维码图片，完全本地',
+    name: '二维码',
+    desc: '生成二维码，或从图片 / 剪贴板识别二维码内容，完全本地',
     category: 'gen',
-    keywords: ['qr', '二维码', 'qrcode', '扫码'],
+    keywords: ['qr', '二维码', 'qrcode', '扫码', '识别', '扫描', 'decode'],
   },
   {
     id: 'random',

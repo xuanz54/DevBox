@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { CopyButton, Pane, ToolPage } from '../components/ui';
 import { useThemeStore, type Theme } from '../stores/theme';
+import { useUiStore, ZOOM_OPTIONS } from '../stores/ui';
 import pkg from '../../package.json';
 
 const REPO_URL = 'https://github.com/xuanz54/DevBox';
@@ -32,6 +33,8 @@ function InfoRow({ label, children }: { label: string; children: ReactNode }) {
 export default function Settings() {
   const theme = useThemeStore((s) => s.theme);
   const setTheme = useThemeStore((s) => s.setTheme);
+  const zoom = useUiStore((s) => s.zoom);
+  const setZoom = useUiStore((s) => s.setZoom);
   const native = isNative();
   const version = native ? window.NL_APPVERSION : pkg.version;
 
@@ -56,6 +59,28 @@ export default function Settings() {
                   className={theme === o.value ? 'btn btn-primary' : 'btn'}
                 >
                   {o.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="hr-top mx-4 mb-4 pt-4">
+            <div className="text-sm font-bold" style={{ color: 'var(--ink-strong)' }}>
+              界面缩放
+            </div>
+            <p className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
+              按比例放大或缩小整个界面，屏幕较小或视力不便时更舒服；选择会记住
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {ZOOM_OPTIONS.map((z) => (
+                <button
+                  key={z}
+                  type="button"
+                  onClick={() => setZoom(z)}
+                  aria-pressed={zoom === z}
+                  className={zoom === z ? 'btn btn-primary' : 'btn'}
+                >
+                  {z}%
                 </button>
               ))}
             </div>

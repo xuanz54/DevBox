@@ -190,6 +190,20 @@ body {
   transform: translateY(2px);
   border-bottom-width: 2px;
 }
+.icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.icon-btn:disabled:active {
+  transform: none;
+  border-bottom-width: 4px;
+}
+.icon-btn.is-on {
+  color: var(--green-ink);
+  background: var(--green-soft);
+  border-color: var(--green);
+  border-bottom-color: var(--green);
+}
 
 .app-main {
   flex: 1;
@@ -740,6 +754,36 @@ body {
   background: var(--green-soft);
   color: var(--green-ink);
   font-weight: 800;
+}
+
+.drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 260px;
+  padding: 20px;
+  border: 2px dashed var(--line-strong);
+  border-radius: 14px;
+  background: var(--bg-soft);
+  cursor: pointer;
+  text-align: center;
+  outline: none;
+  transition:
+    border-color 0.12s ease,
+    background 0.12s ease;
+}
+.drop-zone:hover {
+  border-color: var(--green);
+}
+.drop-zone:focus-visible {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
+}
+.drop-zone.is-dragging {
+  border-color: var(--green);
+  background: var(--green-soft);
 }
 
 .seg {

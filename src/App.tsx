@@ -10,8 +10,11 @@ import {
 } from './tools/registry';
 import { toolComponents } from './tools/components';
 import { useThemeStore } from './stores/theme';
+import { applyAlwaysOnTop, useUiStore } from './stores/ui';
 import Settings from './pages/Settings';
 import logo from './icons/logo.png';
+
+const isNative = typeof window.NL_APPID === 'string';
 
 const categoryOrder: ToolCategory[] = ['encode', 'time', 'text', 'gen'];
 
@@ -240,6 +243,44 @@ function ThemeToggle() {
   );
 }
 
+function PinButton() {
+  const alwaysOnTop = useUiStore((s) => s.alwaysOnTop);
+  const toggle = useUiStore((s) => s.toggleAlwaysOnTop);
+  const disabled = !isNative;
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      disabled={disabled}
+      aria-pressed={alwaysOnTop}
+      title={
+        disabled
+          ? '窗口置顶仅桌面应用可用'
+          : alwaysOnTop
+            ? '取消窗口置顶'
+            : '让窗口始终显示在最前面'
+      }
+      aria-label="窗口置顶"
+      className={`icon-btn${alwaysOnTop ? ' is-on' : ''}`}
+    >
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 17v5" />
+        <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+      </svg>
+    </button>
+  );
+}
+
 export default function App() {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
@@ -265,6 +306,10 @@ export default function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [query, navigate]);
+
+  useEffect(() => {
+    applyAlwaysOnTop(useUiStore.getState().alwaysOnTop);
+  }, []);
 
   useEffect(() => {
     const openExternal = (e: MouseEvent) => {
@@ -296,6 +341,7 @@ export default function App() {
         <span className="app-name">DevBox</span>
         <span className="app-chip">{tools.length} 个工具</span>
         <div className="topbar-right">
+          <PinButton />
           <ThemeToggle />
           <Link to="/settings" className="icon-btn" title="设置" aria-label="设置">
             <svg
