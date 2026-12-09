@@ -247,7 +247,7 @@ function ReadPanel() {
 
       <div className="grid min-h-0 flex-1 gap-4 md:grid-cols-2">
         <div
-          className={`drop-zone${dragging ? ' is-dragging' : ''}`}
+          className={`drop-zone${dragging ? ' is-dragging' : ''}${reading ? ' is-reading' : ''}`}
           role="button"
           tabIndex={0}
           aria-label="选择二维码图片"
@@ -302,17 +302,25 @@ function ReadPanel() {
             </div>
           )}
           {preview ? (
-            <span className="text-xs" style={{ color: 'var(--muted)' }}>
+            <span className="drop-zone-name">
               {fileName} · 点击可换一张
+            </span>
+          ) : null}
+          {reading ? (
+            <span className="drop-zone-busy">
+              <span className="spinner" aria-hidden="true" />
+              识别中…
             </span>
           ) : null}
         </div>
 
         <Pane label="识别结果" className="min-h-64">
           <TextArea
-            value={reading ? '识别中…' : decoded}
+            value={reading ? '' : decoded}
             readOnly
-            placeholder="识别到的二维码内容会显示在这里"
+            placeholder={
+              reading ? '正在识别图片中的二维码…' : '识别到的二维码内容会显示在这里'
+            }
           />
         </Pane>
       </div>

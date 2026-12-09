@@ -246,20 +246,13 @@ function ThemeToggle() {
 function PinButton() {
   const alwaysOnTop = useUiStore((s) => s.alwaysOnTop);
   const toggle = useUiStore((s) => s.toggleAlwaysOnTop);
-  const disabled = !isNative;
+  if (!isNative) return null;
   return (
     <button
       type="button"
       onClick={toggle}
-      disabled={disabled}
       aria-pressed={alwaysOnTop}
-      title={
-        disabled
-          ? '窗口置顶仅桌面应用可用'
-          : alwaysOnTop
-            ? '取消窗口置顶'
-            : '让窗口始终显示在最前面'
-      }
+      title={alwaysOnTop ? '取消窗口置顶' : '让窗口始终显示在最前面'}
       aria-label="窗口置顶"
       className={`icon-btn${alwaysOnTop ? ' is-on' : ''}`}
     >

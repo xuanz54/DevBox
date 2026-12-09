@@ -1,6 +1,6 @@
 # DevBox
 
-本地优先的开发者工具箱（桌面绿色单文件 exe）。基于 **Neutralino.js + React + Vite + Tailwind CSS**，所有数据本地处理；仅「汇率换算」在刷新汇率时需要联网，其余工具完全离线可用。
+本地优先的开发者工具箱（24 个工具，桌面绿色单文件 exe）。基于 **Neutralino.js + React + Vite + Tailwind CSS**，所有数据本地处理；仅「汇率换算」在刷新汇率时需要联网，其余工具完全离线可用。
 
 ## 直接使用
 
@@ -16,7 +16,7 @@
 
 ![DevBox 首页（亮色）](docs/screenshots/home.png)
 
-打开即见全部工具：顶部大搜索框支持 **Ctrl+K** 全局搜索，分类胶囊一键筛选，下方按分类分组排列工具卡片；右上角可快速切换亮/暗主题。
+打开即见全部工具：顶部大搜索框支持 **Ctrl+K** 全局搜索，分类胶囊一键筛选，下方按分类分组排列工具卡片；右上角可快速切换亮/暗主题、把窗口置顶。
 
 ### 首页（暗色）
 
@@ -29,6 +29,12 @@
 ![JSON 格式化](docs/screenshots/json-format.png)
 
 左栏粘贴原始 JSON，右栏实时美化/压缩结果；可校验格式、调整缩进，并一键复制或保存输出。
+
+### URL 拆解
+
+![URL 拆解](docs/screenshots/url-parts.png)
+
+「拆解」页把完整网址拆成协议、主机、端口、路径、锚点和查询参数，逐项修改后实时还原；查询参数可增删，结果一键复制。
 
 ### Markdown 预览
 
@@ -48,6 +54,12 @@ Unix 时间戳（秒/毫秒）与日期互转：展示当前时间戳，支持�
 
 文本或链接本地生成二维码：可调尺寸、容错级别、前景/背景色，预览后一键保存 PNG。
 
+### 二维码识别
+
+![二维码识别](docs/screenshots/qr-read.png)
+
+「识别」页支持点击选择、拖入图片或按 **Ctrl+V** 粘贴截图，在本地解码二维码内容；结果显示后可一键复制，图片不会上传。
+
 ### 随机决策
 
 ![随机决策](docs/screenshots/random-decision.png)
@@ -64,7 +76,7 @@ Unix 时间戳（秒/毫秒）与日期互转：展示当前时间戳，支持�
 
 ![设置](docs/screenshots/settings.png)
 
-右上角齿轮进入设置页：主题支持「跟随系统 / 浅色 / 深色」三态切换；关于区展示应用版本、GitHub 仓库链接（用系统默认浏览器打开）与运行环境信息。
+右上角齿轮进入设置页：主题支持「跟随系统 / 浅色 / 深色」三态切换；界面缩放提供 90% / 100% / 110% / 125% 四档，选择会自动记住；关于区展示应用版本、GitHub 仓库链接（用系统默认浏览器打开）与运行环境信息。
 
 ## 功能（24）
 
@@ -73,9 +85,9 @@ Unix 时间戳（秒/毫秒）与日期互转：展示当前时间戳，支持�
 | 编码/转换 | JSON 格式化、JSON 对比、Base64、URL 编解码、HTML 实体、进制转换、JWT 解析、单位换算、汇率换算、YAML ⇄ JSON、CSV ⇄ JSON |
 | 时间 | 时间戳、日期计算 |
 | 文本 | 正则测试、文本 Diff、文本统计、命名转换、Markdown 预览 |
-| 生成/哈希 | 哈希计算、UUID、密码生成、二维码生成、随机决策、颜色工具 |
+| 生成/哈希 | 哈希计算、UUID、密码生成、二维码生成 / 识别、随机决策、颜色工具 |
 
-其他：全局搜索（Ctrl+K）、分类胶囊筛选、主题三态（跟随系统/浅色/深色）、设置页、外链用系统默认浏览器打开、剪贴板/文件打开保存（桌面端原生对话框）、颜色工具支持「屏幕取色」（桌面版会隐藏主窗口并弹出取色浮窗，鼠标可在任意软件上自由移动和点击，浮窗实时显示光标下的颜色，按 Ctrl+Alt+O 取色、Esc 取消）。界面文案以中文为主，专有名词均附中文解释。
+其他：全局搜索（Ctrl+K）、分类胶囊筛选、主题三态（跟随系统/浅色/深色）、界面缩放四档（90%–125%）、窗口置顶（桌面端）、URL 拆解、设置页、外链用系统默认浏览器打开、剪贴板/文件打开保存（桌面端原生对话框）、颜色工具支持「屏幕取色」（桌面版会隐藏主窗口并弹出取色浮窗，鼠标可在任意软件上自由移动和点击，浮窗实时显示光标下的颜色，按 Ctrl+Alt+O 取色、Esc 取消）。界面文案以中文为主，专有名词均附中文解释。
 
 ## 环境要求（开发）
 
@@ -158,8 +170,8 @@ neu build --embed-resources --release
 **网页（推荐首次）：**
 
 1. 打开仓库 → **Releases** → **Create a new release**
-2. **Tag**：`v1.3.0`（与 `package.json` / config 的 `version` 一致；Target 选 `main`）
-3. **Release title**：如 `v1.3.0`
+2. **Tag**：`v1.4.0`（与 `package.json` / config 的 `version` 一致；Target 选 `main`）
+3. **Release title**：如 `v1.4.0`
 4. **Release notes**：写清改动；可点 Generate release notes
 5. 把 `dist/DevBox/DevBox-win_x64.exe` 拖到附件区
 6. Publish release
@@ -167,11 +179,11 @@ neu build --embed-resources --release
 **命令行（可选）：**
 
 ```bash
-git tag v1.3.0
-git push origin v1.3.0
-gh release create v1.3.0 dist/DevBox/DevBox-win_x64.exe \
-  --title "v1.3.0" \
-  --notes "屏幕取色改为真·全局浮窗取色：隐藏 DevBox 后可在任意软件上取色，Ctrl+Alt+O 确认，Esc 取消"
+git tag v1.4.0
+git push origin v1.4.0
+gh release create v1.4.0 dist/DevBox/DevBox-win_x64.exe \
+  --title "v1.4.0" \
+  --notes "新增二维码识别、URL 拆解、窗口置顶与界面缩放，并优化整体界面与交互"
 ```
 
 每次发新版本：改 `version` → 打包 → 新 tag → 新 Release 上传 exe。
@@ -182,7 +194,7 @@ gh release create v1.3.0 dist/DevBox/DevBox-win_x64.exe \
 src/
   components/     # 通用 UI（复制、面板、文件/剪贴板）
   lib/            # Result 等基础类型
-  stores/         # zustand（主题）
+  stores/         # zustand（主题、界面缩放/置顶）
   tools/          # 每个工具：core.ts（纯逻辑+可测）+ Tool.tsx（UI）
 resources/        # Neutralino 资源（Vite 构建输出 + 图标 + client）
 docs/screenshots/ # README 用应用截图

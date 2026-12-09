@@ -6,10 +6,39 @@ import pkg from '../../package.json';
 
 const REPO_URL = 'https://github.com/xuanz54/DevBox';
 
-const THEME_OPTIONS: { value: Theme; label: string; desc: string }[] = [
-  { value: 'system', label: '跟随系统', desc: '随操作系统的深浅色设置自动切换' },
-  { value: 'light', label: '浅色', desc: '始终使用浅色界面' },
-  { value: 'dark', label: '深色', desc: '始终使用深色界面' },
+const THEME_OPTIONS: { value: Theme; label: string; desc: string; icon: ReactNode }[] = [
+  {
+    value: 'system',
+    label: '跟随系统',
+    desc: '随操作系统的深浅色设置自动切换',
+    icon: (
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="2.5" y="3.5" width="15" height="10" rx="1.8" />
+        <path d="M7 16.5h6M10 13.5v3" />
+      </svg>
+    ),
+  },
+  {
+    value: 'light',
+    label: '浅色',
+    desc: '始终使用浅色界面',
+    icon: (
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+        <circle cx="10" cy="10" r="3.4" />
+        <path d="M10 2.4v1.8M10 15.8v1.8M2.4 10h1.8M15.8 10h1.8M4.6 4.6l1.3 1.3M14.1 14.1l1.3 1.3M15.4 4.6l-1.3 1.3M5.9 14.1l-1.3 1.3" />
+      </svg>
+    ),
+  },
+  {
+    value: 'dark',
+    label: '深色',
+    desc: '始终使用深色界面',
+    icon: (
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+        <path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9Z" />
+      </svg>
+    ),
+  },
 ];
 
 function isNative(): boolean {
@@ -56,8 +85,10 @@ export default function Settings() {
                   type="button"
                   onClick={() => setTheme(o.value)}
                   title={o.desc}
+                  aria-pressed={theme === o.value}
                   className={theme === o.value ? 'btn btn-primary' : 'btn'}
                 >
+                  {o.icon}
                   {o.label}
                 </button>
               ))}
@@ -69,16 +100,16 @@ export default function Settings() {
               界面缩放
             </div>
             <p className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
-              按比例放大或缩小整个界面，屏幕较小或视力不便时更舒服；选择会记住
+              按比例放大或缩小整个界面，屏幕较小或视力不便时更舒服；当前 {zoom}%，选择会记住
             </p>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="seg mt-3" role="group" aria-label="界面缩放">
               {ZOOM_OPTIONS.map((z) => (
                 <button
                   key={z}
                   type="button"
                   onClick={() => setZoom(z)}
                   aria-pressed={zoom === z}
-                  className={zoom === z ? 'btn btn-primary' : 'btn'}
+                  className={`seg-btn${zoom === z ? ' seg-on' : ''}`}
                 >
                   {z}%
                 </button>

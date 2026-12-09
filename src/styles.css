@@ -413,10 +413,12 @@ body {
 .tool-card:hover {
   transform: translateY(-1px);
   border-color: var(--line-strong);
+  box-shadow: 0 9px 22px color-mix(in srgb, #000 9%, transparent);
 }
 .tool-card:active {
   transform: translateY(2px);
   border-bottom-width: 2px;
+  box-shadow: none;
 }
 .tool-card:focus-visible {
   outline: 3px solid var(--green);
@@ -436,6 +438,10 @@ body {
   color: #fff;
   background: var(--green);
   letter-spacing: -0.02em;
+  transition: transform 0.14s ease;
+}
+.tool-card:hover .tool-ic {
+  transform: scale(1.07) rotate(-2deg);
 }
 .tool-ic[data-cat='encode'] {
   background: var(--blue);
@@ -757,6 +763,7 @@ body {
 }
 
 .drop-zone {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -785,6 +792,48 @@ body {
   border-color: var(--green);
   background: var(--green-soft);
 }
+.drop-zone.is-reading img {
+  opacity: 0.45;
+}
+.drop-zone-busy {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 2px solid var(--green);
+  background: var(--card);
+  color: var(--green-ink);
+  font-size: 12px;
+  font-weight: 800;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+.drop-zone-name {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+.spinner {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  border: 2px solid color-mix(in srgb, var(--green) 30%, transparent);
+  border-top-color: var(--green-d);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 .seg {
   display: inline-flex;
@@ -803,6 +852,9 @@ body {
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
 }
 .seg-btn:hover {
   color: var(--ink);
@@ -1143,8 +1195,64 @@ input[type='radio'] {
   border-top: 1px solid var(--line);
 }
 
+/* ---------------- polish ---------------- */
+
+.param-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg-soft);
+}
+.param-idx {
+  width: 22px;
+  flex: none;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.icon-btn-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border-bottom-width: 3px;
+}
+.icon-btn-sm:active {
+  border-bottom-width: 2px;
+}
+.url-result {
+  display: block;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--ink-strong);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.chip:focus-visible,
+.seg-btn:focus-visible,
+.back-btn:focus-visible,
+.picker-btn:focus-visible,
+.picker-opt:focus-visible,
+.link:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--green) 65%, transparent);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
+    animation: none !important;
   }
 }
